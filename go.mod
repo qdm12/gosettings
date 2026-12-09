@@ -1,6 +1,6 @@
 module github.com/qdm12/gosettings
 
-go 1.21
+go 1.27
 
 require (
 	github.com/golang/mock v1.6.0
