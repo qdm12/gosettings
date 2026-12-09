@@ -2,6 +2,7 @@ package parse
 
 import (
 	"net/netip"
+	"strings"
 )
 
 // NetipAddr returns a netip.Addr from the first value
@@ -112,5 +113,11 @@ func CSVNetipAddrPorts(sources []Source, key string,
 func CSVNetipPrefixes(sources []Source, key string,
 	options ...Option,
 ) (prefixes []netip.Prefix, err error) {
-	return CSVParse(sources, key, netip.ParsePrefix, options...)
+	parse := func(value string) (prefix netip.Prefix, err error) {
+		// handles spaces between addresseses which is almost always
+		// the case for Wireguard configuration files.
+		value = strings.TrimSpace(value)
+		return netip.ParsePrefix(value)
+	}
+	return CSVParse(sources, key, parse, options...)
 }
