@@ -13,7 +13,7 @@ import (
 //   - By default and unless changed by the AcceptEmpty option,
 //     if the key is set and the corresponding value is empty.
 func CSVParse[T any](sources []Source, key string,
-	parse ParseFunc[T], options ...Option,
+	parse Func[T], options ...Option,
 ) (values []T, err error) {
 	stringValues, sourceName := csv(sources, key, options...)
 	if stringValues == nil {

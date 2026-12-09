@@ -1,7 +1,5 @@
 package reader
 
-func ptrTo[T any](x T) *T { return &x }
-
 type testSource struct {
 	keyValue map[string]string
 }

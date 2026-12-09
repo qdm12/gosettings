@@ -13,17 +13,16 @@ func Test_BoolToYesNo(t *testing.T) {
 	}{
 		"nil": {},
 		"false": {
-			b: ptrTo(false),
+			b: new(false),
 			s: "no",
 		},
 		"true": {
-			b: ptrTo(true),
+			b: new(true),
 			s: "yes",
 		},
 	}
 
 	for name, testCase := range testCases {
-		testCase := testCase
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
@@ -74,7 +73,6 @@ func Test_ObfuscateKey(t *testing.T) {
 	}
 
 	for name, testCase := range testCases {
-		testCase := testCase
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 

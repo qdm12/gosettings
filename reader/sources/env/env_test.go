@@ -91,7 +91,6 @@ func Test_Env_Get(t *testing.T) {
 	}
 
 	for name, testCase := range testCases {
-		testCase := testCase
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
@@ -126,7 +125,6 @@ func Test_Env_KeyTransform(t *testing.T) {
 	}
 
 	for name, testCase := range testCases {
-		testCase := testCase
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
@@ -167,7 +165,7 @@ func setTestEnv(t *testing.T, keyPrefix, value string) (key string) {
 			t.Error(err)
 		}
 	})
-	err := os.Setenv(key, value) //nolint:tenv
+	err := os.Setenv(key, value)
 	if err != nil {
 		t.Fatal(err)
 	}

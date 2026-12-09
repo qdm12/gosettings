@@ -77,7 +77,7 @@ func csv(sources []Source, key string,
 //   - Trim quotes.
 //   - Force lowercase.
 func GetParse[T any](sources []Source, key string, //nolint:ireturn
-	parse ParseFunc[T], options ...Option,
+	parse Func[T], options ...Option,
 ) (value T, err error) {
 	s, sourceKind := get(sources, key, options...)
 	if s == nil {
@@ -111,7 +111,7 @@ func GetParse[T any](sources []Source, key string, //nolint:ireturn
 //   - Trim quotes.
 //   - Force lowercase.
 func GetParsePtr[T any](sources []Source, key string,
-	parse ParseFunc[T], options ...Option,
+	parse Func[T], options ...Option,
 ) (value *T, err error) {
 	s, sourceKind := get(sources, key, options...)
 	if s == nil {
@@ -457,8 +457,8 @@ func Uint64Ptr(sources []Source, key string, options ...Option) (
 	return GetParsePtr(sources, key, parseUint64, options...)
 }
 
-// Float32 returns a pointer to a `float32` from the first value found
-// at the given key in the given sources in order.
+// Float32Ptr returns a pointer to a `float32` from the first value
+// found at the given key in the given sources in order.
 // If the value is not a valid float32 string, an error is
 // returned with the key name and the source name in its message.
 // The value is returned as `nil` if:
@@ -471,8 +471,8 @@ func Float32Ptr(sources []Source, key string,
 	return GetParsePtr(sources, key, parseFloat32, options...)
 }
 
-// Float64 returns a `float64` from the first value found at the given
-// key in the given sources in order.
+// Float64Ptr returns a `float64` from the first value found at the
+// given key in the given sources in order.
 // If the value is not a valid float64 string, an error is
 // returned with the key name and the source name in its message.
 // The value is returned as `nil` if:

@@ -38,7 +38,7 @@ func Test_get(t *testing.T) {
 				return []Source{source}
 			},
 			key:        "KEY",
-			value:      ptrTo("value"),
+			value:      new("value"),
 			sourceKind: "A",
 		},
 		"found_in_2_of_3_sources": {
@@ -54,7 +54,7 @@ func Test_get(t *testing.T) {
 				return []Source{sourceA, sourceB, sourceC}
 			},
 			key:        "KEY",
-			value:      ptrTo("value"),
+			value:      new("value"),
 			sourceKind: "B",
 		},
 		"found_current_key_with_retro_keys": {
@@ -71,10 +71,10 @@ func Test_get(t *testing.T) {
 			},
 			key: "KEY",
 			options: []Option{
-				RetroKeys(func(source string, deprecateKey string, currentKey string) {},
+				RetroKeys(func(_, _, _ string) {},
 					"OLDEST_DEPRECATED_KEY", "NEWEST_DEPRECATED_KEY"),
 			},
-			value:      ptrTo("value"),
+			value:      new("value"),
 			sourceKind: "A",
 		},
 		"found_after_empty_set_in_first_retrokey": {
@@ -89,16 +89,15 @@ func Test_get(t *testing.T) {
 			},
 			key: "KEY",
 			options: []Option{
-				RetroKeys(func(source string, deprecateKey string, currentKey string) {},
+				RetroKeys(func(_, _, _ string) {},
 					"DEPRECATED_KEY"),
 			},
-			value:      ptrTo("value"),
+			value:      new("value"),
 			sourceKind: "A",
 		},
 	}
 
 	for name, testCase := range testCases {
-		testCase := testCase
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			ctrl := gomock.NewController(t)
@@ -132,77 +131,76 @@ func Test_postProcessValue(t *testing.T) {
 		"no_post_processing": {
 			value: " Value\n ",
 			settings: settings{
-				trimLineEndings: ptrTo(false),
-				trimSpace:       ptrTo(false),
-				trimQuotes:      ptrTo(false),
-				forceLowercase:  ptrTo(false),
+				trimLineEndings: new(false),
+				trimSpace:       new(false),
+				trimQuotes:      new(false),
+				forceLowercase:  new(false),
 			},
 			result: " Value\n ",
 		},
 		"remove_line_endings": {
 			value: " Value\n\r\n\n",
 			settings: settings{
-				trimLineEndings: ptrTo(true),
-				trimSpace:       ptrTo(false),
-				trimQuotes:      ptrTo(false),
-				forceLowercase:  ptrTo(false),
+				trimLineEndings: new(true),
+				trimSpace:       new(false),
+				trimQuotes:      new(false),
+				forceLowercase:  new(false),
 			},
 			result: " Value",
 		},
 		"remove_spaces": {
 			value: " Value \t\v",
 			settings: settings{
-				trimLineEndings: ptrTo(false),
-				trimSpace:       ptrTo(true),
-				trimQuotes:      ptrTo(false),
-				forceLowercase:  ptrTo(false),
+				trimLineEndings: new(false),
+				trimSpace:       new(true),
+				trimQuotes:      new(false),
+				forceLowercase:  new(false),
 			},
 			result: "Value",
 		},
 		"trim_single_quotes": {
 			value: "'Value'",
 			settings: settings{
-				trimLineEndings: ptrTo(false),
-				trimSpace:       ptrTo(false),
-				trimQuotes:      ptrTo(true),
-				forceLowercase:  ptrTo(false),
+				trimLineEndings: new(false),
+				trimSpace:       new(false),
+				trimQuotes:      new(true),
+				forceLowercase:  new(false),
 			},
 			result: "Value",
 		},
 		"trim_double_quotes": {
 			value: "\"Value\"",
 			settings: settings{
-				trimLineEndings: ptrTo(false),
-				trimSpace:       ptrTo(false),
-				trimQuotes:      ptrTo(true),
-				forceLowercase:  ptrTo(false),
+				trimLineEndings: new(false),
+				trimSpace:       new(false),
+				trimQuotes:      new(true),
+				forceLowercase:  new(false),
 			},
 			result: "Value",
 		},
 		"force_lowercase": {
 			value: "Value",
 			settings: settings{
-				trimLineEndings: ptrTo(false),
-				trimSpace:       ptrTo(false),
-				trimQuotes:      ptrTo(false),
-				forceLowercase:  ptrTo(true),
+				trimLineEndings: new(false),
+				trimSpace:       new(false),
+				trimQuotes:      new(false),
+				forceLowercase:  new(true),
 			},
 			result: "value",
 		},
 		"combined": {
 			value: "\t\"'Value 'hello'\"'\t\n\t\r\n\t",
 			settings: settings{
-				trimLineEndings: ptrTo(true),
-				trimSpace:       ptrTo(true),
-				trimQuotes:      ptrTo(true),
-				forceLowercase:  ptrTo(true),
+				trimLineEndings: new(true),
+				trimSpace:       new(true),
+				trimQuotes:      new(true),
+				forceLowercase:  new(true),
 			},
 			result: "value 'hello'",
 		},
 	}
 
 	for name, testCase := range testCases {
-		testCase := testCase
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
