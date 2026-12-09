@@ -19,9 +19,7 @@ import (
 // and returns an error if the parsing failed.
 type ParseFunc[T any] func(value string) (x T, err error)
 
-var (
-	ErrValueNotInRange = errors.New("value is not in range")
-)
+var ErrValueNotInRange = errors.New("value is not in range")
 
 func ptrTo[T any](x T) *T { return &x }
 
@@ -78,7 +76,8 @@ func parseInt64(value string) (output int64, err error) {
 }
 
 func parseSigned[T constraints.Signed](value string, min, max int64) ( //nolint:ireturn
-	n T, err error) {
+	n T, err error,
+) {
 	const base, bits = 10, 64
 	xInt64, err := strconv.ParseInt(value, base, bits)
 	if err != nil {
@@ -118,7 +117,8 @@ func parseUint64(value string) (output uint64, err error) {
 }
 
 func parseUnsigned[T constraints.Unsigned](value string, min, max uint64) ( //nolint:ireturn
-	n T, err error) {
+	n T, err error,
+) {
 	const base, bits = 10, 64
 	xUint64, err := strconv.ParseUint(value, base, bits)
 	if err != nil {
@@ -143,7 +143,8 @@ func parseFloat64(value string) (output float64, err error) {
 }
 
 func parseFloat[T constraints.Float](value string, min, max float64) ( //nolint:ireturn
-	n T, err error) {
+	n T, err error,
+) {
 	const bitSize = 64
 	xFloat64, err := strconv.ParseFloat(value, bitSize)
 	if err != nil {

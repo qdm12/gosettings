@@ -48,7 +48,8 @@ func OverrideWithSlice[T any](existing, other []T) (result []T) {
 // OverrideWithValidator returns the existing argument if other is not valid,
 // otherwise it returns the other argument.
 func OverrideWithValidator[T SelfValidator](existing, other T) ( //nolint:ireturn
-	result T) {
+	result T,
+) {
 	if !other.IsValid() {
 		return existing
 	}

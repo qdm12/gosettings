@@ -27,7 +27,8 @@ func Get(sources []Source, key string, options ...Option) (value *string) {
 }
 
 func get(sources []Source, key string, options ...Option) (
-	value *string, sourceKind string) {
+	value *string, sourceKind string,
+) {
 	settings := settingsFromOptions(options)
 
 	keysToTry := make([]string, 0, 1+len(settings.deprecatedKeys))

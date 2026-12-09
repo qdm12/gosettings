@@ -13,7 +13,8 @@ import (
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func NetipAddr(sources []Source, key string,
-	options ...Option) (addr netip.Addr, err error) {
+	options ...Option,
+) (addr netip.Addr, err error) {
 	return GetParse(sources, key, netip.ParseAddr, options...)
 }
 
@@ -26,7 +27,8 @@ func NetipAddr(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func NetipAddrPort(sources []Source, key string,
-	options ...Option) (addrPort netip.AddrPort, err error) {
+	options ...Option,
+) (addrPort netip.AddrPort, err error) {
 	return GetParse(sources, key, netip.ParseAddrPort, options...)
 }
 
@@ -39,7 +41,8 @@ func NetipAddrPort(sources []Source, key string,
 //   - By default and unless changed by the AllowEmpty option, if the
 //     key is set and its corresponding value is empty.
 func NetipPrefix(sources []Source, key string,
-	options ...Option) (addr netip.Prefix, err error) {
+	options ...Option,
+) (addr netip.Prefix, err error) {
 	return GetParse(sources, key, netip.ParsePrefix, options...)
 }
 
@@ -61,7 +64,8 @@ func NetipPrefix(sources []Source, key string,
 //   - Trim quotes.
 //   - Force lowercase.
 func CSVNetipAddresses(sources []Source, key string,
-	options ...Option) (addresses []netip.Addr, err error) {
+	options ...Option,
+) (addresses []netip.Addr, err error) {
 	return CSVParse(sources, key, netip.ParseAddr, options...)
 }
 
@@ -83,7 +87,8 @@ func CSVNetipAddresses(sources []Source, key string,
 //   - Trim quotes.
 //   - Force lowercase.
 func CSVNetipAddrPorts(sources []Source, key string,
-	options ...Option) (addrPorts []netip.AddrPort, err error) {
+	options ...Option,
+) (addrPorts []netip.AddrPort, err error) {
 	return CSVParse(sources, key, netip.ParseAddrPort, options...)
 }
 
@@ -105,6 +110,7 @@ func CSVNetipAddrPorts(sources []Source, key string,
 //   - Trim quotes.
 //   - Force lowercase.
 func CSVNetipPrefixes(sources []Source, key string,
-	options ...Option) (prefixes []netip.Prefix, err error) {
+	options ...Option,
+) (prefixes []netip.Prefix, err error) {
 	return CSVParse(sources, key, netip.ParsePrefix, options...)
 }

@@ -21,9 +21,7 @@ func (s *Settings) SetDefaults() {
 	s.Names = gosettings.DefaultSlice(s.Names, []string{"Alice", "Bob"})
 }
 
-var (
-	ErrNameContainsSpace = errors.New("name contains a space")
-)
+var ErrNameContainsSpace = errors.New("name contains a space")
 
 // Validate validates the settings and returns an error
 // if one setting is not valid.

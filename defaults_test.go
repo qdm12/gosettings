@@ -25,9 +25,9 @@ func Test_DefaultComparable(t *testing.T) {
 	}{
 		"all_untyped_nils": {},
 		"all_typed_nils": {
-			existing:     (testInterface)(nil),
-			defaultValue: (testInterface)(nil),
-			result:       (testInterface)(nil),
+			existing:     testInterface(nil),
+			defaultValue: testInterface(nil),
+			result:       testInterface(nil),
 		},
 		"nil_default": {
 			existing: &testInterfaceImplA{},
@@ -39,7 +39,7 @@ func Test_DefaultComparable(t *testing.T) {
 			result:       &testInterfaceImplA{},
 		},
 		"default": {
-			existing:     (testInterface)(nil),
+			existing:     testInterface(nil),
 			defaultValue: &testInterfaceImplB{},
 			result:       &testInterfaceImplB{},
 		},

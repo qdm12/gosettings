@@ -21,9 +21,9 @@ func Test_OverrideWithComparable(t *testing.T) {
 	}{
 		"all_untyped_nils": {},
 		"all_typed_nils": {
-			existing: (testInterface)(nil),
-			other:    (testInterface)(nil),
-			result:   (testInterface)(nil),
+			existing: testInterface(nil),
+			other:    testInterface(nil),
+			result:   testInterface(nil),
 		},
 		"no_override": {
 			existing: &testInterfaceImplA{},

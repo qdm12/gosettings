@@ -47,7 +47,8 @@ func DefaultSlice[T any](existing, defaultValue []T) (result []T) {
 // DefaultValidator returns the existing argument if it is valid,
 // otherwise it returns the defaultValue argument.
 func DefaultValidator[T SelfValidator](existing, defaultValue T) ( //nolint:ireturn
-	result T) {
+	result T,
+) {
 	if existing.IsValid() {
 		return existing
 	}

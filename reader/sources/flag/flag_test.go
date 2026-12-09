@@ -49,7 +49,8 @@ func Test_New(t *testing.T) {
 			},
 		},
 		"mix": {
-			osArgs: []string{"program", "-log=yes",
+			osArgs: []string{
+				"program", "-log=yes",
 				"do-this", "-log=no", "--metrics", "prometheus",
 				"--rpc", "--port", "8000", "not-a-flag",
 			},
