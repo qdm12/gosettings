@@ -56,30 +56,31 @@ func Test_ListeningAddress(t *testing.T) {
 	// one privileged port in the system.
 	if unprivilegedPortStart > 1 {
 		lastPrivilegedPort := unprivilegedPortStart - 1
+		privilegedPortAddress := fmt.Sprintf("1.2.3.4:%d", lastPrivilegedPort)
 		hasNetBindCap, err := hasNetBindServiceCapability()
 		if err != nil {
 			t.Fatal(err)
 		}
 
-		privilegedPortWithoutRootCase := testCaseStruct{
-			address: fmt.Sprintf("1.2.3.4:%d", lastPrivilegedPort),
-			uid:     1000,
+		if hasNetBindCap {
+			// the net_bind_service capability authorizes listening on a
+			// privileged port without root, so no error is expected.
+			testCases["allowed_privileged_port_without_root"] = testCaseStruct{
+				address: privilegedPortAddress,
+				uid:     1000,
+			}
+		} else {
+			testCases["privileged_port_without_root"] = testCaseStruct{
+				address:    privilegedPortAddress,
+				uid:        1000,
+				errWrapped: ErrPrivilegedPort,
+				errMessage: expectedPrivilegedPortErrorMessage(
+					lastPrivilegedPort, 1000, unprivilegedPortStart),
+			}
 		}
-		if !hasNetBindCap {
-			privilegedPortWithoutRootCase.errWrapped = ErrPrivilegedPort
-			privilegedPortWithoutRootCase.errMessage = fmt.Sprintf(
-				"listening on privileged port is not allowed: port %d "+
-					"(user id 1000, unprivileged start port %d)",
-				lastPrivilegedPort, unprivilegedPortStart)
-		}
-		testCases["privileged_port_without_root"] = privilegedPortWithoutRootCase
 
-		testCases["allowed_privileged_port_without_root"] = testCaseStruct{
-			address: fmt.Sprintf("1.2.3.4:%d", lastPrivilegedPort),
-			uid:     1000,
-		}
 		testCases["privileged_port_with_root"] = testCaseStruct{
-			address: fmt.Sprintf("1.2.3.4:%d", lastPrivilegedPort),
+			address: privilegedPortAddress,
 			uid:     0,
 		}
 	}
@@ -99,6 +100,24 @@ func Test_ListeningAddress(t *testing.T) {
 			}
 		})
 	}
+}
+
+// expectedPrivilegedPortErrorMessage returns the error message expected from
+// [makePrivilegedPortError] for the given parameters. Note the unprivileged
+// start port is only mentioned when it differs from its traditional value of
+// 1024, and it is system dependent since it comes from the kernel.
+func expectedPrivilegedPortErrorMessage(port uint16, uid int,
+	unprivilegedPortStart uint16,
+) (errMessage string) {
+	const traditionalUnprivilegedPortStart = 1024
+	details := fmt.Sprintf("user id %d", uid)
+	if unprivilegedPortStart != traditionalUnprivilegedPortStart {
+		details = fmt.Sprintf("user id %d, unprivileged start port %d",
+			uid, unprivilegedPortStart)
+	}
+
+	return fmt.Sprintf("listening on privileged port is not allowed: port %d (%s)",
+		port, details)
 }
 
 func Test_makePrivilegedPortError(t *testing.T) {
